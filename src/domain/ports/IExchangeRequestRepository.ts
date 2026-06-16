@@ -12,8 +12,6 @@ export interface IExchangeRequestRepository {
     findById(id: string): Promise<ExchangeRequest | null>;
     //Metodo para obtener todas las solicitudes de cambio de un usuario
     findAllByUserId(userId: string, page: number, limit: number): Promise<ExchangeRequest[]>;
-    //Metodo para actualizar una solicitud de cambio
-    update(exchangeRequest: ExchangeRequest): Promise<ExchangeRequest>;
     //Metodo para eliminar una solicitud de cambio
-    delete(id: string): Promise<void>;
+    delete(id: string): Promise<boolean>;
 }
