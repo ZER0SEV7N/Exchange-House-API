@@ -1,0 +1,29 @@
+# Docker Compose file for the API service
+
+services:
+  api: 
+    build:
+      context: .
+      dockerfile: Dockerfile # Especifica el Dockerfile para construir la imagen de la API
+    container_name: prestamype_api
+    ports:
+    - "3000:3000" # Expone el puerto 3000 para acceder a la API
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/prestamype_db #URL del servicio de Mongo
+    depends_on:
+      - mongo
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  # Imagen del mongo para la base de datos
+  mongo:
+    image: mongo:latest # Utiliza la imagen oficial de MongoDB en su versión más reciente
+    container_name: prestamype_mongo
+    ports:
+      - "27017:27017"
+    volumes: 
+      - mongo_data:/data/db # Monta un volumen para persistir los datos de MongoDB
+
+volumes:
+  mongo_data: # Define el volumen para almacenar los datos de MongoDB de manera persistente 
