@@ -1,0 +1,24 @@
+Estrategia de Despliegue en la Nube (Entorno de Prototipo)
+
+Dado que la aplicación se utilizará como un prototipo, requiere ejecución mediante Docker, y ya contamos con una base de datos MongoDB pública y accesible, la estrategia de despliegue se realizará utilizando Microsoft Azure, específicamente el servicio "Azure Web App for Containers".
+
+Pasos para el despliegue en Azure:
+
+1. Registro del Contenedor:
+   - Subir la imagen Docker generada a partir de nuestro `Dockerfile` a un registro de contenedores. Para un prototipo rápido, se puede usar Docker Hub o crear un Azure Container Registry (ACR) básico.
+
+2. Creación del Web App:
+   - En el portal de Azure, crear un nuevo recurso "Web App".
+   - En la sección "Publish", seleccionar "Docker Container" y como sistema operativo "Linux".
+   - En la pestaña de Docker, apuntar al repositorio (Docker Hub o ACR) donde se subió la imagen en el paso 1.
+
+3. Configuración de Variables de Entorno:
+   - Una vez creado el recurso, navegar a la sección "Configuration" -> "Application settings" en el panel de Azure.
+   - Agregar las variables de entorno sensibles que la aplicación necesita para funcionar:
+     * MONGO_URI = <String de conexión proporcionado>
+     * JWT_SECRET = <Clave secreta para firmar los tokens>
+     * PORT = 3000 (o el puerto expuesto en Azure)
+
+4. Arranque y CI/CD:
+   - Al guardar la configuración, Azure Web App descargará la imagen y ejecutará el contenedor de NestJS automáticamente, asignándole un subdominio HTTPS seguro (ej. prestamype-api.azurewebsites.net).
+   - Para agilizar el desarrollo del prototipo, se puede activar "Continuous Deployment" en el "Deployment Center" de Azure, vinculando el repositorio de GitHub para que cada "push" a la rama principal genere una nueva imagen y actualice el contenedor automáticamente.

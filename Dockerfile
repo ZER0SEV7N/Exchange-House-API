@@ -11,7 +11,7 @@ WORKDIR /usr/src/app
 COPY package.json pnpm-lock.yaml* ./
 
 # Instalar las dependencias del proyecto
-RUN pnpm install --frozen-lockfile
+RUN npm install
 
 # Copiar el resto del código fuente al contenedor
 COPY . .
@@ -20,4 +20,4 @@ COPY . .
 EXPOSE 3000
 
 # Comando para iniciar la aplicación
-CMD ["pnpm", "run", "start:dev"]
+CMD ["npm", "run", "start:dev"]

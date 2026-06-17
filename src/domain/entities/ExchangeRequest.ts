@@ -20,9 +20,9 @@ export class ExchangeRequest {
         if(this.tipoCambio === 'compra') 
             //Formula: monto_recibir = monto_enviar * purchase_price
             this.montoRecibir = this.montoEnviar * this.tasaDeCambio.purchasePrice;
-        else 
-            //Formula: monto_recibir = monto_enviar * sale_price
-            this.montoRecibir = this.montoEnviar * this.tasaDeCambio.salePrice;
+        else if (this.tipoCambio === 'venta')
+            //Formula: monto_recibir = monto_enviar / sale_price
+            this.montoRecibir = this.montoEnviar / this.tasaDeCambio.salePrice;
 
         //Redondear a 2 decimales
         this.montoRecibir = Math.round(this.montoRecibir * 100) / 100;

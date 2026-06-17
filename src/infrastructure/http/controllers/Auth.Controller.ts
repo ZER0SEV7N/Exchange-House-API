@@ -19,7 +19,7 @@ export class AuthController {
     //Ruta para registrar un nuevo usuario
     //Solicita: name, lastName, email y password en el cuerpo de la solicitud
     //Devuelve: el usuario creado o un error si el correo ya esta registrado
-    @Post("registrar") 
+    @Post("register") 
     async register(@Body() data: RegisterUserDto) {
         const user = await this.registerUserUseCase.execute(data);
         return {

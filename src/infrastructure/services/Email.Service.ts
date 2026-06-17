@@ -35,21 +35,4 @@ export class EmailService implements IEmailService {
             this.logger.error("Error al enviar correo de bienvenida", error);
         }
     }
-
-    //Metodo para enviar un correo de restablecimiento de contraseña
-    async sendPasswordResetEmail(email: string, name: string, resetToken: string): Promise<void> {
-        try {
-            const resetLink = `${process.env.FRONTEND_URL || "http://localhost:3000"}/reset-password?token=${resetToken}`;
-            await this.transporter.sendMail({
-                from: '"PrestaMype Exchange House" <no-reply@prestamype.com>',
-                to: email,
-                subject: 'Restablecimiento de contraseña',
-                text: `Hola ${name},\n\nRecibimos una solicitud para restablecer tu contraseña. Si no fuiste tú, ignora este correo.\nSi deseas restablecer tu contraseña, haz clic en el siguiente enlace:\n${resetLink}\n\nSaludos,\nEl equipo de PrestaMype Exchange House.`,
-                html: `<p>Hola ${name},</p><p>Recibimos una solicitud para restablecer tu contraseña. Si no fuiste tú, ignora este correo.</p><p>Si deseas restablecer tu contraseña, haz clic en el siguiente enlace:</p><p><a href="${resetLink}">Restablecer contraseña</a></p><p>Saludos,<br>El equipo de PrestaMype Exchange House.</p>`
-            });
-            this.logger.log(`Correo de restablecimiento de contraseña enviado a ${email}`);
-        } catch (error) {
-            this.logger.error("Error al enviar correo de restablecimiento de contraseña", error);
-        }
-    }
 }

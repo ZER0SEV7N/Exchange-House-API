@@ -25,7 +25,7 @@ export class ExchangeController {
     @Post()
     async createRequest(@Body() body: CreateExchangeDto, @Req() req: any) {
         //obtener el ID del usuario autenticado desde el token JWT
-        const userId = req.user.id;
+        const userId = req.user.userId;
         //crear la solicitud de cambio usando el caso de uso
         const exchangeRequest = await this.createExchangeRequestUseCase.execute({
             userId,
@@ -49,7 +49,7 @@ export class ExchangeController {
         @Query('page') page: string = '1', //pagina por defecto 1
         @Query('limit') limit: string = '10' //limite por defecto 10
     ) {
-        const userId = req.user.id;
+        const userId = req.user.userId;
         const pageNumber = parseInt(page, 10);
         const limitNumber = parseInt(limit, 10); //obtener el ID del usuario autenticado desde el token JWT
 
@@ -67,7 +67,7 @@ export class ExchangeController {
     //Devuelve: la solicitud de cambio o un error si no se encontro
     @Get(':id')
     async getRequestDetail(@Param('id') id: string, @Req() req: any) {
-        const userId = req.user.id;
+        const userId = req.user.userId;
         const request = await this.repository.findById(id);
 
         //Verificar si la solicitud de cambio existe y pertenece al usuario autenticado
@@ -88,7 +88,7 @@ export class ExchangeController {
     //Devuelve: un mensaje de exito o un error si no se encontro o no se pudo eliminar
     @Delete(':id')
     async deleteRequest(@Param('id') id: string, @Req() req: any) {
-        const userId = req.user.id;
+        const userId = req.user.userId;
         const request = await this.repository.findById(id);
 
         //Verificar si la solicitud de cambio existe y pertenece al usuario autenticado

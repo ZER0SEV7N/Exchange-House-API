@@ -13,7 +13,12 @@ export class CambioSeguroRateProvider implements IExchangeRateProvider {
     async getCurrentExchangeRate(): Promise<ExchangeRateData> {
         try{
             const url = 'https://api.test.cambioseguro.com/api/v1.1/config/rates';
-            const res = await firstValueFrom(this.httpService.get(url));
+            const res = await firstValueFrom(this.httpService.get(url, {
+                headers: {
+                    'Accept': 'application/json',
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+                }
+            }));
             const data = res.data;
 
             if (data.error || !data.data || !data.data.rates) 
@@ -26,9 +31,12 @@ export class CambioSeguroRateProvider implements IExchangeRateProvider {
                 salePrice: data.data.rates.venta //Precio de venta
             };
             
-        } catch (error) {
+        } catch (error:any) {
             //Si ocurre un error al obtener la tasa de cambio, 
             //lanzamos una excepcion HTTP con el mensaje de error
+            console.error('--- ERROR REAL DE AXIOS ---');
+            console.error(error?.response?.data || error.message);
+            console.error('---------------------------');
             throw new HttpException(
                 'Servicio de tasas de cambio no disponible temporalmente',
                 HttpStatus.SERVICE_UNAVAILABLE
