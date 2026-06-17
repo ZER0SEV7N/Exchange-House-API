@@ -4,7 +4,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { AuthController } from '../Auth.Controller';
 import { RegisterUserUseCase } from '../../../../application/use-cases/RegisterUserUseCase';
 import { LoginUserUseCase } from '../../../../application/use-cases/LoginUserUseCase';
-import { HttpException, HttpStatus } from '@nestjs/common';
 
 describe('AuthController', () => {
     let authController: AuthController;

@@ -11,31 +11,35 @@ export class CambioSeguroRateProvider implements IExchangeRateProvider {
 
     //Metodo para obtener la tasa de cambio actual entre dos monedas usando la API de CambioSeguro
     async getCurrentExchangeRate(): Promise<ExchangeRateData> {
-        try{
+        try {
             const url = 'https://api.test.cambioseguro.com/api/v1.1/config/rates';
             const res = await firstValueFrom(this.httpService.get(url, {
+                //Configurar el header para evitar bloqueos por CORS o User-Agent
                 headers: {
                     'Accept': 'application/json',
                     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
                 }
             }));
+            //Extraer los datos de la respuesta
             const data = res.data;
 
-            if (data.error || !data.data || !data.data.rates) 
+            // Validar la respuesta no contenga errores y tenga los datos esperados
+            if (data.error || !data.data) 
                 throw new Error('Error al obtener la tasa de cambio de CambioSeguro');
-
-            //Mapear la respuesta JSON de CambioSeguro al formato de ExchangeRateData
+            
             return {
-                id: data.data.id,
-                purchasePrice: data.data.rates.compra, //Precio de compra
-                salePrice: data.data.rates.venta //Precio de venta
+                id: data.data._id,
+                purchasePrice: data.data.purchase_price, 
+                salePrice: data.data.sale_price          
             };
             
-        } catch (error:any) {
+        } catch (error: any) {
             //Si ocurre un error al obtener la tasa de cambio, 
-            //lanzamos una excepcion HTTP con el mensaje de error
+            //lanzar una excepcion HTTP con el mensaje de error
             console.error('--- ERROR REAL DE AXIOS ---');
-            console.error(error?.response?.data || error.message);
+            console.error('Mensaje interno:', error.message);
+            console.error('Status HTTP:', error.response?.status);
+            console.error('Data del servidor externo:', error.response?.data);
             console.error('---------------------------');
             throw new HttpException(
                 'Servicio de tasas de cambio no disponible temporalmente',

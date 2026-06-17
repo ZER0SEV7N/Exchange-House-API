@@ -36,28 +36,28 @@ import { AuthController } from "../http/controllers/Auth.Controller";
             signOptions: { expiresIn: '1h' } //Los tokens JWT expiraran en 1 hora
         }),
     ],
-    controllers: [AuthController], //Registramos el controlador de autenticacion para manejar las rutas de registro e inicio de sesion
+    controllers: [AuthController], //controlador de autenticacion para manejar las rutas de registro e inicio de sesion
     providers: [
         {
             provide: I_USER_REPOSITORY,
-            useClass: MongoUserRepository //Usamos el repositorio de usuario para MongoDB
+            useClass: MongoUserRepository //repositorio de usuario para MongoDB
         },
         {
             provide: I_PASSWORD_HASHER,
-            useClass: BcryptService //Usamos el servicio de bcrypt para hashear las contraseñas
+            useClass: BcryptService //servicio de bcrypt para hashear las contraseñas
         },
         {
             provide: I_EMAIL_SERVICE,
-            useClass: EmailService, //Usamos el servicio de correo electronico para enviar correos de bienvenida y restablecimiento de contraseña
+            useClass: EmailService, //servicio de correo electronico para enviar correos de bienvenida y restablecimiento de contraseña
         },
         {
             provide: I_JWT_SERVICE,
-            useClass: NJwtService //Usamos el servicio de JWT para generar y verificar tokens
+            useClass: NJwtService //servicio de JWT para generar y verificar tokens
         },
-        JwtStrategy, //Registramos la estrategia de autenticacion JWT para proteger las rutas que requieren autenticacion
+        JwtStrategy, //Strategy de autenticacion JWT para proteger las rutas que requieren autenticacion
         RegisterUserUseCase, //El caso de uso para registrar un nuevo usuario
         LoginUserUseCase //El caso de uso para iniciar sesion
     ],
-    exports: [RegisterUserUseCase, LoginUserUseCase] //Exportamos los casos de uso para que puedan ser usados en otros modulos
+    exports: [RegisterUserUseCase, LoginUserUseCase] //Exportar los casos de uso
 })
 export class UserModule {}

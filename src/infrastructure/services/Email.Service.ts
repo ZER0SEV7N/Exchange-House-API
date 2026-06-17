@@ -11,7 +11,7 @@ export class EmailService implements IEmailService {
 
     constructor() {
         this.transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST || "smtp.mailtrap.io",
+            host: process.env.SMTP_HOST || "smtp.gmail.io",
             port: parseInt(process.env.SMTP_PORT || '2525', 10),
             auth: {
                 user: process.env.SMTP_USER || "your_mailtrap_user",

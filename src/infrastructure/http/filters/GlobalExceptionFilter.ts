@@ -2,7 +2,6 @@
 //Filtro global de excepciones para manejar errores en las respuestas HTTP
 import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { timestamp } from 'rxjs';
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
