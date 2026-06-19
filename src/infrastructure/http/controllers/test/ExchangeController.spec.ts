@@ -140,5 +140,18 @@ describe('ExchangeController', () => {
             mockRepository.findById.mockResolvedValue(null);
             await expect(exchangeController.deleteRequest('nonExistentId', mockRequest)).rejects.toThrow(HttpException);
         });
+        
+        it('Debe lanzar HttpException (403) si intenta eliminar la solicitud de otro usuario', async () => {
+            // ARRANGE: La solicitud existe, pero pertenece a 'otherUser'
+            const mockDbRecord = { id: 'req1', userId: 'otherUser', montoEnviar: 100 };
+            mockRepository.findById.mockResolvedValue(mockDbRecord);
+
+            // ACT & ASSERT
+            await expect(exchangeController.deleteRequest('req1', mockRequest))
+                .rejects.toThrow(new HttpException('No autorizado para eliminar esta solicitud de cambio', HttpStatus.FORBIDDEN));
+            
+            // Validamos que NO se haya llamado al método delete
+            expect(mockRepository.delete).not.toHaveBeenCalled();
+        });
     });
 })

@@ -1,7 +1,6 @@
 //src/infrastructure/http/controllers/Exchange.Controller.ts
 //Controlador de solicitudes de cambio para manejar las rutas de crear, listar y eliminar solicitudes de cambio
 import { Controller, Post, Get, Delete, Body, Param, Query, UseGuards, Req, Inject, HttpException, HttpStatus } from "@nestjs/common";
-import { Request } from "express";
 import { JwtAuthGuard } from "../../security/jwt/JwtAuth.Guard";
 import { CreateExchangeRequestUseCase } from "../../../application/use-cases/CreateExchangeRequestUseCase";
 import type { IExchangeRequestRepository } from "../../../domain/ports/IExchangeRequestRepository";

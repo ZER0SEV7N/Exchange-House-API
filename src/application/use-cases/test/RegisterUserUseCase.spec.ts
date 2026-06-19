@@ -4,30 +4,30 @@ import { RegisterUserUseCase } from "../RegisterUserUseCase";
 import { User } from "../../../domain/entities/User";
 
 describe("RegisterUserUseCase", () => {
-    let registerUserUseCase: RegisterUserUseCase;
-    let userRepository: any;
-    let passwordHasher: any;
-    let emailService: any;
+    let mockRegisterUserUseCase: RegisterUserUseCase;
+    let mockUserRepository: any;
+    let mockPasswordHasher: any;
+    let mockEmailService: any;
 
     //Reiniciar los mocks antes de cada prueba
     beforeEach(() => {
-        userRepository = {
+        mockUserRepository = {
             findByEmail: jest.fn(),
             create: jest.fn()
         };
 
-        passwordHasher = {
+        mockPasswordHasher = {
             hash: jest.fn()
         };
 
-        emailService = {
+        mockEmailService = {
             sendWelcomeEmail: jest.fn()
         };
 
-        registerUserUseCase = new RegisterUserUseCase(
-            userRepository, 
-            passwordHasher, 
-            emailService
+        mockRegisterUserUseCase = new RegisterUserUseCase(
+            mockUserRepository, 
+            mockPasswordHasher, 
+            mockEmailService
         );
     });
 
@@ -45,18 +45,18 @@ describe("RegisterUserUseCase", () => {
         const hashedPassword = "hashedPassword123!";
         const createdUser = new User("123", dto.name, dto.lastName, dto.email, hashedPassword);
 
-        userRepository.findByEmail.mockResolvedValue(null);
-        passwordHasher.hash.mockResolvedValue(hashedPassword);
-        userRepository.create.mockResolvedValue(createdUser);
+        mockUserRepository.findByEmail.mockResolvedValue(null);
+        mockPasswordHasher.hash.mockResolvedValue(hashedPassword);
+        mockUserRepository.create.mockResolvedValue(createdUser);
 
         //ACT
-        const result = await registerUserUseCase.execute(dto);
+        const result = await mockRegisterUserUseCase.execute(dto);
 
         //ASSERT
-        expect(userRepository.findByEmail).toHaveBeenCalledWith(dto.email); //Verificamos que se haya llamado al metodo para buscar un usuario por email
-        expect(passwordHasher.hash).toHaveBeenCalledWith(dto.password); //Verificamos que se haya llamado al metodo para hashear la contraseña 
-        expect(userRepository.create).toHaveBeenCalledTimes(1); //Verificamos que se haya llamado al metodo para crear un nuevo usuario con los datos correctos
-        expect(emailService.sendWelcomeEmail).toHaveBeenCalledWith(dto.email, dto.name); //Verificamos que se haya llamado al metodo para enviar un correo de bienvenida con los datos correctos
+        expect(mockUserRepository.findByEmail).toHaveBeenCalledWith(dto.email); //Verificamos que se haya llamado al metodo para buscar un usuario por email
+        expect(mockPasswordHasher.hash).toHaveBeenCalledWith(dto.password); //Verificamos que se haya llamado al metodo para hashear la contraseña 
+        expect(mockUserRepository.create).toHaveBeenCalledTimes(1); //Verificamos que se haya llamado al metodo para crear un nuevo usuario con los datos correctos
+        expect(mockEmailService.sendWelcomeEmail).toHaveBeenCalledWith(dto.email, dto.name); //Verificamos que se haya llamado al metodo para enviar un correo de bienvenida con los datos correctos
 
         expect(result.id).toBe("123"); //Verificamos que el ID del usuario creado sea el mismo que el del usuario devuelto
         expect(result.name).toBe(dto.name); //Verificamos que el nombre del usuario creado sea el mismo que el del usuario devuelto
@@ -73,14 +73,14 @@ describe("RegisterUserUseCase", () => {
         };
 
         const existingUser = new User('999', 'Ana', 'Gómez', dto.email, 'old_hash');
-        userRepository.findByEmail.mockResolvedValue(existingUser);
+        mockUserRepository.findByEmail.mockResolvedValue(existingUser);
 
         //Act & Assert
-        await expect(registerUserUseCase.execute(dto)).rejects.toThrow("El correo ya esta registrado"); //Verificamos que se lance un error con el mensaje correcto
+        await expect(mockRegisterUserUseCase.execute(dto)).rejects.toThrow("El correo ya esta registrado"); //Verificamos que se lance un error con el mensaje correcto
 
         //Verificamos que no se haya llamado a los metodos para hashear la contraseña, crear un nuevo usuario o enviar un correo de bienvenida
-        expect(passwordHasher.hash).not.toHaveBeenCalled(); //Verificamos que no se haya llamado al metodo para hashear la contraseña
-        expect(userRepository.create).not.toHaveBeenCalled(); //Verificamos que no se haya llamado al metodo para crear un nuevo usuario
-        expect(emailService.sendWelcomeEmail).not.toHaveBeenCalled(); //Verificamos que no se haya llamado al metodo para enviar un correo de bienvenida
+        expect(mockPasswordHasher.hash).not.toHaveBeenCalled(); //Verificamos que no se haya llamado al metodo para hashear la contraseña
+        expect(mockUserRepository.create).not.toHaveBeenCalled(); //Verificamos que no se haya llamado al metodo para crear un nuevo usuario
+        expect(mockEmailService.sendWelcomeEmail).not.toHaveBeenCalled(); //Verificamos que no se haya llamado al metodo para enviar un correo de bienvenida
     });
 });

@@ -2,7 +2,7 @@
 //Implementacion de repositorio de solicitudes de cambio usando Mongoose
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
+import { Model, Types } from "mongoose";
 import { ExchangeRequest } from '../../../domain/entities/ExchangeRequest'; 
 import { IExchangeRequestRepository } from '../../../domain/ports/IExchangeRequestRepository';
 import { ExchangeRequestDocument, ExchangeRequestEntity } from "../schemas/ExchangeRequestSchema";
@@ -17,14 +17,14 @@ export class MongoExchangeRequestRepository implements IExchangeRequestRepositor
     //Metodo para crear una nueva solicitud de cambio en la base de datos
     async create(request: ExchangeRequest): Promise<ExchangeRequest> {
         const createdRequest = new this.requestModel({
-            userId: request.userId,
-            tipoCambio: request.tipoCambio,
-            montoEnviar: request.montoEnviar,
-            montoRecibir: request.montoRecibir,
-            tasaDeCambio: {
-                idTasa: request.tasaDeCambio.idTasa,
-                purchasePrice: request.tasaDeCambio.purchasePrice,
-                salePrice: request.tasaDeCambio.salePrice
+            id_usuario: new Types.ObjectId(request.userId),
+            tipo_de_cambio: request.tipoCambio,
+            monto_enviar: request.montoEnviar,
+            monto_recibir: request.montoRecibir,
+            tasa_de_cambio: {
+                _id: request.tasaDeCambio.idTasa,
+                purchase_price: request.tasaDeCambio.purchasePrice,
+                sale_price: request.tasaDeCambio.salePrice
             }
         });
         const savedRequest = await createdRequest.save();
@@ -36,7 +36,7 @@ export class MongoExchangeRequestRepository implements IExchangeRequestRepositor
         const skip = (page - 1) * limit; //Calcular el numero de documentos a saltar para la paginacion
 
         const docs = await this.requestModel
-            .find({ userId }) //Buscar las solicitudes de cambio por ID de usuario
+            .find({ id_usuario: new Types.ObjectId(userId) }) //Buscar las solicitudes de cambio por ID de usuario
             .skip(skip) //Aplicar la paginacion
             .limit(limit) //Limitar el numero de resultados por pagina
             .sort({ createdAt: -1 }) //Ordenar por fecha de creacion descendente
@@ -62,14 +62,14 @@ export class MongoExchangeRequestRepository implements IExchangeRequestRepositor
     private mapToDomain(doc: ExchangeRequestDocument): ExchangeRequest {
         return new ExchangeRequest(
             doc._id.toString(), //ID de la solicitud de cambio
-            doc.userId.toString(), //ID del usuario que realiza la solicitud de cambio
-            doc.tipoCambio, //Tipo de cambio: compra o venta
-            doc.montoEnviar, //Monto a enviar
-            doc.montoRecibir, //Monto a recibir
+            doc.id_usuario.toString(), //ID del usuario que realiza la solicitud de cambio
+            doc.tipo_de_cambio, //Tipo de cambio: compra o venta
+            doc.monto_enviar, //Monto a enviar
+            doc.monto_recibir, //Monto a recibir
             {
-                idTasa: doc.tasaDeCambio.idTasa, //ID de la tasa de cambio utilizada para calcular el monto a recibir
-                purchasePrice: doc.tasaDeCambio.purchasePrice, //Precio de compra de la tasa de cambio utilizada para calcular el monto a recibir
-                salePrice: doc.tasaDeCambio.salePrice //Precio de venta de la tasa de cambio utilizada para calcular el monto a recibir
+                idTasa: doc.tasa_de_cambio._id, //ID de la tasa de cambio utilizada para calcular el monto a recibir
+                purchasePrice: doc.tasa_de_cambio.purchase_price, //Precio de compra de la tasa de cambio utilizada para calcular el monto a recibir
+                salePrice: doc.tasa_de_cambio.sale_price //Precio de venta de la tasa de cambio utilizada para calcular el monto a recibir
             }
         );
     }

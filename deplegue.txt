@@ -1,0 +1,28 @@
+- Estrategia de Despliegue (Entorno de Prototipo)
+
+Dado que la aplicación ya está dockerizada y contamos con una base de datos pública de MongoDB, 
+el camino más ágil para levantar este prototipo es utilizar Azure Web App for Containers (o una alternativa PaaS similar como Render o Railway). 
+
+A continuación, los pasos exactos para realizar el pase a producción:
+
+1. Preparar y subir la Imagen de Docker
+Se construye la imagen de la API utilizando el `Dockerfile` incluido en la raíz del proyecto. 
+Esta imagen se envia (push) a un registro de contenedores como Docker Hub para que la nube de Azure pueda acceder a ella.
+
+2. Creación del Servicio en la Nube
+Desde el portal de Azure, se crea un recurso "Web App" basado en Linux. 
+En la configuración de despliegue, se enlaza directamente a la imagen subida en el paso anterior.
+
+3. Configuracion de Variables de Entorno (Secretos)
+Es obligatorio ir al panel de configuración del Web App (Application Settings)
+y registrar las variables manualmente para que el contenedor pueda arrancar:
+- MONGO_URI = <El string de conexión público que nos proporcionaron>
+- JWT_SECRET = <Clave segura para firmar los tokens>
+- JWT_EXPIRES_IN = <Limite de tiempo>
+- PORT = 3000
+- SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS = <Credenciales de correo>
+
+4. Ejecución y CI/CD
+Al guardar los cambios, Azure descargará la imagen, inicializara con las variables y levantará la API de NestJS exponiéndola en una URL HTTPS. 
+Para iterar rápido en el prototipo, se enlazaría el repositorio de GitHub al "Deployment Center" del servidor, 
+logrando que cada nuevo 'push' a la rama principal actualice el contenedor de forma automática.

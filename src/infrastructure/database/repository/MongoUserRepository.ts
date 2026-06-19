@@ -34,13 +34,6 @@ export class MongoUserRepository implements IUserRepository {
         return this.mapToDomain(savedUser);
     }
 
-    //Funcion para encontrar un usuario por su ID
-    async findById(id: string): Promise<User | null> {
-        const userDoc = await this.userModel.findById(id).exec();
-        if (!userDoc) return null;
-        return this.mapToDomain(userDoc);
-    }
-
     //Funcion auxiliar para mapear un documento de usuario a la entidad de dominio
     private mapToDomain(doc: UserDocument): User {
         return new User(

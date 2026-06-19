@@ -10,6 +10,11 @@ API REST para una casa de cambio digital, desarrollada como prueba tecnica. Impl
 * **Testing:** Jest
 * **Autenticacion:** JWT (Json Web Tokens) & Brypt
 
+## Estructura del Proyecto (Arquitectura Hexagonal)
+- **/src/domain:** Contiene las entidades puras y los puertos (interfaces) del negocio.
+- **/src/application:** Contiene los Casos de Uso que orquestan el flujo de información.
+- **/src/infrastructure:** Contiene los adaptadores de bases de datos (Mongoose), controladores HTTP, servicios externos (Axios) y configuraciones de seguridad (Passport/JWT).
+
 ## Requisitos Previos
 Para ejecutar este proyecto, requieres tener instalado:
 * [Docker](https://www.docker.com/)
@@ -71,7 +76,3 @@ El proyecto cuenta con una suite de pruebas unitarias para los casos de uso y co
  pnpm run test
  ```
 
-## Estructura del Proyecto (Arquitectura Hexagonal)
-- **/src/domain:** Contiene las entidades puras y los puertos (interfaces) del negocio.
-- **/src/application:** Contiene los Casos de Uso que orquestan el flujo de información.
-- **/src/infrastructure:** Contiene los adaptadores de bases de datos (Mongoose), controladores HTTP, servicios externos (Axios) y configuraciones de seguridad (Passport/JWT).

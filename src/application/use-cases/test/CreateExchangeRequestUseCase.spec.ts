@@ -78,4 +78,20 @@ describe("CreateExchangeRequestUseCase", () => {
         expect(result.montoRecibir).toBeCloseTo(26.21);
         expect(result.tasaDeCambio.salePrice).toBe(3.816);
     });
+
+    it('Debe lanzar un error y NO guardar en base de datos si el proveedor de tasas falla', async () => {
+        //ARRANGE
+        const dto = {
+            userId: "user123",
+            tipoCambio: 'compra' as const,
+            montoEnviar: 100
+        };
+        mockRateProvider.getCurrentExchangeRate.mockRejectedValue(new Error('Servicio no disponible'));
+
+        //ACT & ASSERT
+        await expect(useCase.execute(dto)).rejects.toThrow('Servicio no disponible');
+
+        expect(mockRateProvider.getCurrentExchangeRate).toHaveBeenCalledTimes(1);
+        expect(mockRepository.create).not.toHaveBeenCalled();
+    });
 })

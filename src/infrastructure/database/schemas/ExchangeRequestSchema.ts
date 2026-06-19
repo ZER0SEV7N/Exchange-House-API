@@ -9,31 +9,31 @@ export type ExchangeRequestDocument = ExchangeRequestEntity & Document;
 @Schema({ _id: false }) //Deshabilitar el campo _id automatico de Mongoose
 class TasaDeCambio {
     @Prop({ required: true })
-    idTasa: string; //ID de la tasa de cambio obtenida del API
+    _id: string; //ID de la tasa de cambio obtenida del API
 
     @Prop({ required: true, type: Number })
-    purchasePrice: number; //Precio de compra obtenido del API
+    purchase_price: number; //Precio de compra obtenido del API
 
     @Prop({ required: true, type: Number })
-    salePrice: number; //Precio de venta obtenido del API
+    sale_price: number; //Precio de venta obtenido del API
 }
 
 @Schema({ collection: 'exchange_requests', timestamps: true })
 export class ExchangeRequestEntity {
     @Prop({ required: true, type: Types.ObjectId, ref: 'UserEntity' })
-    userId: Types.ObjectId; //ID del usuario que realiza la solicitud de cambio
+    id_usuario: Types.ObjectId; //ID del usuario que realiza la solicitud de cambio
 
     @Prop({ required: true, enum: ['compra', 'venta'] })
-    tipoCambio: 'compra' | 'venta'; //Tipo de cambio: compra o venta
+    tipo_de_cambio: 'compra' | 'venta'; //Tipo de cambio: compra o venta
 
     @Prop({ required: true, type: Number })
-    montoEnviar: number; //Monto a enviar
+    monto_enviar: number; //Monto a enviar
 
     @Prop({ required: true, type: Number })
-    montoRecibir: number; //Monto a recibir
+    monto_recibir: number; //Monto a recibir
 
     @Prop({ required: true, type: TasaDeCambio })
-    tasaDeCambio: TasaDeCambio; //Tasa de cambio utilizada para calcular el monto a recibir
+    tasa_de_cambio: TasaDeCambio; //Tasa de cambio utilizada para calcular el monto a recibir
 }
 
 export const ExchangeRequestSchema = SchemaFactory.createForClass(ExchangeRequestEntity);

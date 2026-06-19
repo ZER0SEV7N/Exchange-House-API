@@ -22,11 +22,10 @@ export class TransformResponseInterceptor<T> implements NestInterceptor<T, Stand
                 
                 //Si el controlador ya anidó la data, la extraemos para evitar "data.data"
                 const data = res?.data !== undefined ? res.data : res;
-
                 return {
-                success: true,
-                message: message,
-                data: data,
+                    success: true,
+                    message: message,
+                    data: data,
                 };
             }),
         );

@@ -1,6 +1,6 @@
 //src/application/use-cases/LoginUserUseCase.ts
 //Caso de uso para iniciar sesión de un usuario
-import { Injectable, Inject } from "@nestjs/common";
+import { Injectable, Inject, UnauthorizedException } from "@nestjs/common";
 import { I_USER_REPOSITORY } from "../../domain/ports/IUserRepository";
 import type { IUserRepository } from "../../domain/ports/IUserRepository";
 import { I_PASSWORD_HASHER } from "../../domain/ports/IPasswordHasher";
@@ -19,10 +19,10 @@ export class LoginUserUseCase {
 
     async execute(data: LoginUserDto): Promise<{ accessToken: string }> {
         const user = await this.userRepository.findByEmail(data.email); //Buscamos el usuario por su email
-        if (!user) throw new Error("Credenciales Invalidas"); //Si no existe el usuario, lanzamos un error
+        if (!user) throw new UnauthorizedException("Credenciales Invalidas"); //Si no existe el usuario, lanzamos un error
 
         const isPasswordValid = await this.passwordHasher.compare(data.password, user.password); //Comparamos la contraseña ingresada con el hash almacenado
-        if(!isPasswordValid) throw new Error("Credenciales Invalidas"); //Si la contraseña no es valida, lanzamos un error
+        if(!isPasswordValid) throw new UnauthorizedException("Credenciales Invalidas"); //Si la contraseña no es valida, lanzamos un error
 
         const payload = { sub: user.id, email: user.email }; //Creamos el payload para el token JWT
         const accessToken = await this.jwtService.generateToken(payload); //Generamos el token JWT

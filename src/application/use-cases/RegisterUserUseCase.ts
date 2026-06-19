@@ -1,6 +1,6 @@
 //src/application/use-cases/RegisterUserUseCase.ts
 //Caso de uso para registrar un nuevo usuario
-import { Injectable, Inject } from "@nestjs/common";
+import { Injectable, Inject, ConflictException } from "@nestjs/common";
 import { User } from "../../domain/entities/User";
 import type { IUserRepository } from "../../domain/ports/IUserRepository";
 import { I_USER_REPOSITORY } from "../../domain/ports/IUserRepository";
@@ -21,8 +21,7 @@ export class RegisterUserUseCase {
     //Metodo para registrar un nuevo usuario
     async execute(data: RegisterUserDto): Promise<User> {
         const existingUser = await this.userRepository.findByEmail(data.email)
-        
-        if(existingUser) throw new Error("El correo ya esta registrado");
+        if(existingUser) throw new ConflictException("El correo ya esta registrado"); //Si ya existe un usuario con el mismo correo, lanzamos un error
 
         const hashedPassword = await this.passwordHasher.hash(data.password); //Hasheamos la contraseña
 
