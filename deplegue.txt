@@ -1,28 +1,38 @@
-- Estrategia de Despliegue (Entorno de Prototipo)
+# Estrategia de Despliegue (Entorno de Prototipo)
 
 Dado que la aplicación ya está dockerizada y contamos con una base de datos pública de MongoDB, 
-el camino más ágil para levantar este prototipo es utilizar Azure Web App for Containers (o una alternativa PaaS similar como Render o Railway). 
+el camino más ágil y moderno para levantar este prototipo es utilizar el servicio Azure Container Apps (Serverless). 
 
-A continuación, los pasos exactos para realizar el pase a producción:
+A continuación, los pasos exactos para realizar el pase a producción en el portal de Azure:
 
 1. Preparar y subir la Imagen de Docker
 Se construye la imagen de la API utilizando el `Dockerfile` incluido en la raíz del proyecto. 
-Esta imagen se envia (push) a un registro de contenedores como Docker Hub para que la nube de Azure pueda acceder a ella.
+Esta imagen se envía (push) a un registro público, en este caso Docker Hub (ej. `danielsinger/prestamype-api:latest`), 
+para que Azure pueda acceder a ella.
 
-2. Creación del Servicio en la Nube
-Desde el portal de Azure, se crea un recurso "Web App" basado en Linux. 
-En la configuración de despliegue, se enlaza directamente a la imagen subida en el paso anterior.
+2. Creación del recurso "Container App"
+Desde el portal de Azure, se crea un nuevo recurso "Aplicación de contenedor". 
+En la pestaña "Contenedor":
+- Se desmarca la opción "Usar imagen de inicio rápido".
+- En origen de imagen, se selecciona "Docker Hub u otros registros" y tipo "Público".
+- Se ingresa la etiqueta exacta de la imagen subida en el paso anterior.
+- Se asignan los recursos base (ej. 0.5 núcleos CPU, 1 Gi de memoria).
 
-3. Configuracion de Variables de Entorno (Secretos)
-Es obligatorio ir al panel de configuración del Web App (Application Settings)
-y registrar las variables manualmente para que el contenedor pueda arrancar:
-- MONGO_URI = <El string de conexión público que nos proporcionaron>
+3. Configuración de Variables de Entorno (Secretos)
+En esa misma pestaña de creación del contenedor, en la sección "Variables de entorno", 
+se registran manualmente los secretos para que la API pueda arrancar sin versionar el archivo `.env`:
+- MONGO_URI = <El string de conexión público proporcionado>
 - JWT_SECRET = <Clave segura para firmar los tokens>
-- JWT_EXPIRES_IN = <Limite de tiempo>
+- JWT_EXPIRES_IN = <Límite de tiempo, ej. 1h>
 - PORT = 3000
 - SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS = <Credenciales de correo>
 
-4. Ejecución y CI/CD
-Al guardar los cambios, Azure descargará la imagen, inicializara con las variables y levantará la API de NestJS exponiéndola en una URL HTTPS. 
-Para iterar rápido en el prototipo, se enlazaría el repositorio de GitHub al "Deployment Center" del servidor, 
-logrando que cada nuevo 'push' a la rama principal actualice el contenedor de forma automática.
+4. Configuración de Red (Entrada / Ingress)
+En la pestaña "Entrada", se habilita el tráfico HTTP ingresante desde "Cualquier lugar" 
+y se configura el puerto de destino (Target Port) en 3000, para que coincida con el puerto interno expuesto por NestJS.
+
+5. Ejecución y CI/CD
+Al darle a "Revisar y crear", Azure provisionará el entorno, descargará la imagen, inyectará las variables y 
+levantará la API exponiéndola en una URL HTTPS segura. 
+Para iterar rápido en el prototipo, se puede configurar "Implementación continua" integrando GitHub Actions, 
+logrando que cada 'push' a la rama principal genere una nueva imagen y actualice el contenedor automáticamente.
