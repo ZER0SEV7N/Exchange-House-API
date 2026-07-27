@@ -7,7 +7,7 @@ A continuación, los pasos exactos para realizar el pase a producción en el por
 
 1. Preparar y subir la Imagen de Docker
 Se construye la imagen de la API utilizando el `Dockerfile` incluido en la raíz del proyecto. 
-Esta imagen se envía (push) a un registro público, en este caso Docker Hub (ej. `danielsinger/prestamype-api:latest`), 
+Esta imagen se envía (push) a un registro público, en este caso Docker Hub (ej. `usuario/exchange-api:latest`), 
 para que Azure pueda acceder a ella.
 
 2. Creación del recurso "Container App"

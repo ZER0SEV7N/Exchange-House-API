@@ -5,7 +5,7 @@ import { HttpModule } from "@nestjs/axios";
 
 import { ExchangeRequestSchema, ExchangeRequestEntity } from "../database/schemas/ExchangeRequestSchema";
 import { MongoExchangeRequestRepository } from "../database/repository/MongoExchangeRequestRepository";
-import { CambioSeguroRateProvider } from "../services/CambioSeguroRateProvider";
+import { ExternalExchangeRateProvider } from "../services/ExternalExchangeRateProvider";
 
 import { CreateExchangeRequestUseCase } from "../../application/use-cases/CreateExchangeRequestUseCase";
 
@@ -29,7 +29,7 @@ import { ExchangeController } from "../http/controllers/Exchange.Controller";
         },
         {
             provide: I_EXCHANGE_RATE_PROVIDER,
-            useClass: CambioSeguroRateProvider //proveedor de tasas de cambio de CambioSeguro
+            useClass: ExternalExchangeRateProvider //proveedor de tasas de cambio externo
         },
         CreateExchangeRequestUseCase //caso de uso para crear una nueva solicitud de cambio
     ],

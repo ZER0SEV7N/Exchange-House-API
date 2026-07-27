@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile # Especifica el Dockerfile para construir la imagen de la API
-    container_name: prestamype_api
+    container_name: exchange_api
     ports:
     - "3000:3000" # Expone el puerto 3000 para acceder a la API
     env_file:
@@ -19,7 +19,7 @@ services:
   # Imagen del mongo para la base de datos
   mongo:
     image: mongo:latest # Utiliza la imagen oficial de MongoDB en su versión más reciente
-    container_name: prestamype_mongo
+    container_name: exchange_mongo
     ports:
       - "27017:27017"
     volumes: 
