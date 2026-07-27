@@ -6,7 +6,7 @@ import { MongooseModule } from "@nestjs/mongoose";
 import { JwtModule } from "@nestjs/jwt";
 
 //Importamos los esquemas, repositorios, servicios y casos de uso para el modulo de usuario
-import { UserEntity, UserSchema } from "../database/schemas/User.Schema";
+import { UserEntity, UserSchema } from "../database/schemas/UserSchema";
 import { MongoUserRepository } from "../database/repository/MongoUserRepository";
 import { EmailService } from "../services/Email.Service";
 import { BcryptService } from '../security/Bcrypt.Service';
